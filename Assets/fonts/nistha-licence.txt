@@ -1,0 +1,5 @@
+﻿Nistha, by Creava. Free for personal use.
+From https://exfont.com/nistha-regular.font
+
+The card does not load this file. The big English words are drawn from its shapes (card/letters.js).
+Keep it only to add or change a big word:  python studio/letters.py Assets/fonts/nistha.otf card/letters.js

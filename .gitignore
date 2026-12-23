@@ -1,0 +1,4 @@
+# Claude Code tooling, not part of the card
+.claude/
+__pycache__/
+*.pyc

@@ -1,0 +1,124 @@
+@font-face { font-family: Yatra; src: url(fonts/yatra.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Laila; src: url(fonts/laila.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Laila; src: url(fonts/laila-semi.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Takri; src: url(fonts/takri.woff2) format('woff2'); font-display: swap; }
+
+:root { --night: #160d1c; --cream: #fff0cf; --hold: 60; --safe: env(safe-area-inset-bottom, 0px); --s: 1vh; --l: 1vh; }
+@supports (height: 1svh) { :root { --s: 1svh; --l: 1lvh; } }        /* s: with the address bar showing, l: with it tucked away */
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--night); scrollbar-width: none; overscroll-behavior-y: none; }
+html::-webkit-scrollbar { display: none; }
+body { margin: 0; color: var(--cream); background: var(--night); font: 400 var(--fs, 17px)/1.45 Laila, 'Noto Serif Devanagari', Georgia, serif; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body.shut { overflow: hidden; height: calc(100 * var(--s)); }
+body.shut #story { height: 0; overflow: hidden; visibility: hidden; }
+p, h1, h2, h3 { margin: 0; font-weight: 400; font-size: 1em; }
+
+/* on wide screens the card stays a tall card, on a Kullu shawl */
+#card { position: relative; width: 100vw; margin: 0 auto; }
+#world, #gate { position: fixed; top: 0; left: 50%; transform: translateX(-50%); }
+#world { width: 100vw; height: calc(100 * var(--l)); display: block; background: var(--night); touch-action: pan-y; }
+#gate { width: 100vw; height: calc(100 * var(--s)); z-index: 3; transition: opacity .6s; }
+@media (min-aspect-ratio: 63/100) {
+  #card, #gate { width: calc(62 * var(--s)); }
+  body { background: linear-gradient(rgba(26, 11, 28, .7) 0 0), #2a0f26 url(art/patti.webp) center top/88px; }
+  #world { box-shadow: 0 0 0 6px #c5871f, 0 0 70px 30px #160d1c; }
+}
+
+/* ---------- the door ---------- */
+#gate.open { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .6s, visibility 0s .6s; }
+#gate .load { position: absolute; inset: 0; display: grid; place-content: center; gap: 18px; justify-items: center; font: 32px/1.2 Yatra, serif; background: var(--night); transition: opacity .9s; z-index: 1; }
+#gate .load i { width: 150px; height: 3px; background: linear-gradient(90deg, #e8b04a var(--p, 0%), rgba(232, 176, 74, .2) 0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 11px, transparent 0 15.4px); mask: repeating-linear-gradient(90deg, #000 0 11px, transparent 0 15.4px); }        /* sewn, like the thread that follows */
+#gate.ready .load { opacity: 0; pointer-events: none; }
+#knock { position: absolute; left: 50%; transform: translateX(-50%); padding: 0; border: 0; background: none; cursor: pointer; }
+#knock:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
+#gate .hint { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(5vh, calc(var(--safe) + 14px)); white-space: nowrap; transition: opacity .8s .7s; pointer-events: none; }
+#gate.ready .hint { opacity: 1; }
+#gate.rung .hint { opacity: 0; transition-delay: 0s; }
+#gate.coming .hint { opacity: 1; }
+.flat { display: inline-block; line-height: 0; }
+.flat svg { fill: currentColor; stroke: currentColor; stroke-width: 13; stroke-linejoin: round; overflow: visible; }
+
+/* ---------- the story ---------- */
+#story { position: relative; z-index: 2; pointer-events: none; }
+#story section { height: calc(100 * var(--l) + var(--hold) * var(--s)); }
+#story section:last-child { height: calc(100 * var(--s)); }
+.pane { position: sticky; top: 0; height: calc(100 * var(--s)); padding: max(4.4vh, calc(env(safe-area-inset-top, 0px) + 14px)) 22px max(2.4vh, calc(var(--safe) + 12px)); display: flex; flex-direction: column; align-items: center; text-align: center; opacity: var(--o, 1); overflow: hidden; }        /* hidden: letters swing past the edge */
+.pane > * { flex: none; }
+.pane .low { margin-top: auto; }
+.pane a, .pane button { pointer-events: auto; }
+.off .pane a, .off .pane button { pointer-events: none; }
+
+.sewn { position: relative; display: block; line-height: 0; margin-inline: auto; }
+.sewn canvas { position: absolute; top: 0; left: 0; }
+.lit .sewn .l { will-change: transform; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.takri { font: 1.24em/1.4 Takri, serif; opacity: .9; }
+.line { max-width: 19.5em; text-wrap: balance; white-space: pre-line; }
+.when { font-weight: 600; font-size: 1.12em; line-height: 1.32; }
+.time { font: 400 1.47em/1.2 Yatra, serif; margin: 2px 0 5px; }
+/* hints sit on a scrap of the same cloth, so they read over flowers and grass */
+.nudge { font-weight: 600; font-size: .92em; line-height: 1.3; max-width: calc(var(--w, 100vw) - 112px); text-wrap: balance; padding: .42em 1.02em .48em; background: #fff3d9; color: #4b0d2c; border-radius: 4px; outline: 1.5px dashed #b98a3a; outline-offset: -4px; box-shadow: 0 3px 10px rgba(10, 4, 20, .4); opacity: 0; transition: opacity .6s; }
+.lit .nudge { opacity: 1; }
+.lit .late { transition-delay: 3.2s; }
+.pair { display: grid; grid-template-columns: auto auto; justify-content: space-evenly; width: calc(100% + 32px); max-width: 420px; margin: auto -16px 32px; }
+.pair h3 { margin-bottom: 7px; }
+.pair p { font-size: .9em; line-height: 1.38; white-space: nowrap; }
+.vow { font-size: 1.06em; min-height: 3.2em; max-width: calc(var(--w, 100vw) - 104px); text-wrap: balance; }
+.vow b { display: block; font: 400 1.5em/1.2 Yatra, serif; }
+
+/* a woven label, stitched on: holds the address where the picture is busy */
+.tag { position: relative; width: min(100%, 17.2em); padding: .88em 1.05em 1em; background: #fff3d9; color: #4b0d2c; border-radius: 5px; outline: 2px dashed #b98a3a; outline-offset: -7px; box-shadow: 0 8px 22px rgba(10, 4, 20, .45); }
+.tag h3 { font: 400 1.47em/1.15 Yatra, serif; }
+.tag p { font-size: .91em; line-height: 1.38; margin-top: 3px; text-wrap: balance; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: .52em; padding: .3em 1.24em; font: 400 1.24em/1.1 Yatra, serif; text-decoration: none; border: 0; border-radius: 6px; cursor: pointer; background: #a30d3f; color: #fff3d9; outline: 2px dashed #ffc861; outline-offset: -6px; box-shadow: 0 3px 9px rgba(40, 0, 20, .4); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid #1f6fae; outline-offset: 2px; }
+
+.count[hidden] { display: none; }
+.count { display: flex; gap: 1.3em; justify-content: center; }
+.count div { min-width: 3.6em; }
+.count b { display: flex; justify-content: center; height: 2.7em; }
+.count .flat + .flat { margin-left: -.11em; }
+.count div > span { font-size: .94em; }
+
+/* the idle hint: a paper hand filmed one pose at a time. Every keyframe is held (step-end), never glided between */
+#idle { position: fixed; z-index: 4; left: 50%; bottom: 20px; width: 256px; height: 112px; margin-left: -128px; overflow: hidden; border-radius: 14px; background: rgba(34, 12, 40, .5); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); box-shadow: 0 0 0 1px rgba(255, 240, 207, .22), 0 8px 24px rgba(10, 4, 20, .3); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+#idle.on { opacity: 1; visibility: visible; transition: opacity .5s; }
+#idle::before { content: ''; position: absolute; inset: -64px; background: url(art/grain.webp) 0 0/128px; opacity: .5; }
+#idle i { position: absolute; left: 14px; top: 20px; width: 84px; height: 179.2px; background: url(art/hand.webp) 0 0/336px 179.2px; transform-origin: 60% 100%; }
+#idle b { position: absolute; left: 100px; right: 10px; top: 41px; text-align: center; white-space: nowrap; font: 400 24px/1.25 Yatra, serif; color: var(--cream); text-shadow: 0 1px 3px rgba(20, 4, 16, .8); }
+#idle.on i { animation: swipe 1.8s step-end infinite, recut .48s steps(4) infinite; }
+#idle.on b { animation: wobble .72s step-end infinite; }
+#idle.on::before { animation: grain .5s step-end infinite; }
+@keyframes recut { to { background-position-x: -336px; } }
+@keyframes swipe {
+  0% { transform: translate(2.1px, 20px) rotate(3deg) scale(1.05); } 7% { transform: translate(0.7px, 24px) rotate(1deg); } 14% { transform: translate(0px, 25px) rotate(.4deg) scale(.97); } 27% { transform: translate(0.7px, 21px) rotate(-.6deg) scale(.97); }
+  34% { transform: translate(0px, 12px) rotate(-1.8deg) scale(.97); } 41% { transform: translate(-1.4px, 0px) rotate(-3.4deg) scale(.97); } 48% { transform: translate(-2.1px, -9px) rotate(-5deg) scale(.98); } 55% { transform: translate(-2.1px, -13px) rotate(-6deg); }
+  62% { transform: translate(-0.7px, -14px) rotate(-5deg) scale(1.05); } 76% { transform: translate(1.4px, -7px) rotate(-2deg) scale(1.07); } 83% { transform: translate(2.8px, 4px) rotate(1deg) scale(1.07); } 91% { transform: translate(2.8px, 14px) rotate(3deg) scale(1.06); }
+}
+@keyframes wobble { 0% { transform: none; } 33% { transform: translate(.6px, -.5px) rotate(-.7deg); } 66% { transform: translate(-.5px, .5px) rotate(.6deg); } }
+@keyframes grain { 0% { transform: none; } 25% { transform: translate(-37px, 21px); } 50% { transform: translate(28px, -44px); } 75% { transform: translate(-15px, -30px); } }
+.idle .nudge.late { opacity: 0; transition-delay: 0s; }        /* one hint at a time */
+
+#sound { position: fixed; z-index: 5; right: 6px; bottom: max(8px, var(--safe)); width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff3d9; color: #7a0f3c; outline: 1.5px dashed #b98a3a; outline-offset: -5px; box-shadow: 0 3px 10px rgba(10, 4, 20, .4); cursor: pointer; display: grid; place-items: center; }
+@media (min-aspect-ratio: 63/100) { #sound { right: calc(50vw - 31svh + 8px); } }
+#sound[hidden] { display: none; }
+#sound:disabled, .trial { opacity: .01; pointer-events: none; }        /* there to be drawn once, not to be seen */
+.trial { position: absolute; top: 8%; left: 22px; right: 22px; }
+#sound svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#sound svg path:first-child { fill: currentColor; }
+#sound[aria-pressed=true] .off, #sound[aria-pressed=false] .on { display: none; }
+#sound:focus-visible { outline: 3px solid #1f6fae; outline-offset: 2px; }
+
+/* a phone held sideways is too shallow for a tall card */
+#turn { display: none; }
+@media (orientation: landscape) and (max-height: 480px) and (hover: none) { #turn { display: grid; place-content: center; gap: 6px; position: fixed; inset: 0; z-index: 9; text-align: center; background: var(--night); } #turn b { font: 400 30px/1.2 Yatra, serif; } }
+
+/* if a phone cannot draw the world, the words still stand on dyed cloth */
+.plain #world { display: none; }
+.plain #story section { height: auto; min-height: calc(100 * var(--s)); background: var(--ground); }
+.plain .pane { position: static; height: auto; min-height: calc(100 * var(--s)); gap: 10px; opacity: 1; }
+.plain .nudge { display: none; }
+.plain .pane img { max-width: 74%; max-height: 56vh; margin: 12px 0; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01s !important; } #idle.on i, #idle.on b, #idle.on::before { animation: none; } }

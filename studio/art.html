@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Studio</title>
+<script src="../card/stitch.js"></script>
+<script src="art.js"></script>
+<script src="art2.js"></script>
+<script>
+  // called by build.mjs: sews one piece and hands back a WebP
+  window.sew = async (name, q) => {
+    const a = ART[name], c = new Stitch.Cloth(a.w, a.h, a.seed);
+    if (a.fonts) for (const f of a.fonts) await document.fonts.load(f[0], f[1]);
+    a.draw(c);
+    return c.c.toDataURL('image/webp', q);
+  };
+</script>
